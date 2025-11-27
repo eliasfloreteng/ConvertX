@@ -22,6 +22,7 @@ A self-hosted online file converter. Supports over a thousand different formats.
 - Process multiple files at once
 - Password protection
 - Multiple accounts
+- **REST API** for programmatic access ([API Documentation](docs/API.md))
 
 ## Converters supported
 
