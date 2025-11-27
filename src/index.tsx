@@ -3,9 +3,11 @@ import { html } from "@elysiajs/html";
 import { staticPlugin } from "@elysiajs/static";
 import { Elysia } from "elysia";
 import "./helpers/printVersions";
+import { apiV1 } from "./api/v1/index";
 import db from "./db/db";
 import { Jobs } from "./db/types";
 import { AUTO_DELETE_EVERY_N_HOURS, WEBROOT } from "./helpers/env";
+import { apiKeys } from "./pages/apiKeys";
 import { chooseConverter } from "./pages/chooseConverter";
 import { convert } from "./pages/convert";
 import { deleteFile } from "./pages/deleteFile";
@@ -38,10 +40,12 @@ const app = new Elysia({
       prefix: "",
     }),
   )
+  .use(apiV1)
   .use(user)
   .use(root)
   .use(upload)
   .use(history)
+  .use(apiKeys)
   .use(convert)
   .use(download)
   .use(deleteJob)

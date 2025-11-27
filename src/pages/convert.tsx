@@ -67,19 +67,21 @@ export const convert = new Elysia().use(userService).post(
     );
 
     // Start the conversion process in the background
-    handleConvert(fileNames, userUploadsDir, userOutputDir, convertTo, converterName, jobId)
-      .then(() => {
-        // All conversions are done, update the job status to 'completed'
-        if (jobId.value) {
-          db.query("UPDATE jobs SET status = 'completed' WHERE id = ?1").run(jobId.value);
-        }
+    if (jobId.value) {
+      handleConvert(fileNames, userUploadsDir, userOutputDir, convertTo, converterName, jobId.value)
+        .then(() => {
+          // All conversions are done, update the job status to 'completed'
+          if (jobId.value) {
+            db.query("UPDATE jobs SET status = 'completed' WHERE id = ?1").run(jobId.value);
+          }
 
-        // Delete all uploaded files in userUploadsDir
-        // rmSync(userUploadsDir, { recursive: true, force: true });
-      })
-      .catch((error) => {
-        console.error("Error in conversion process:", error);
-      });
+          // Delete all uploaded files in userUploadsDir
+          // rmSync(userUploadsDir, { recursive: true, force: true });
+        })
+        .catch((error) => {
+          console.error("Error in conversion process:", error);
+        });
+    }
 
     // Redirect the client immediately
     return redirect(`${WEBROOT}/results/${jobId.value}`, 302);
